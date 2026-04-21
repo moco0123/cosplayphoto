@@ -1,0 +1,184 @@
+@charset "UTF-8";
+
+/* ブラウザのデフォルトスタイルを調整するリセットCSS */
+body {
+  /* デフォルトで付与されている余計なmarginを除去 */
+  margin: 0;
+}
+h1,h2,h3,h4,h5,h6,p,figure {
+  /* デフォルトで付与されている余計なmarginを除去 */
+  margin: 0;
+}
+img {
+  /* img要素をブロックレベル要素に設定し扱いやすく */
+  display: block;
+}
+a {
+  /* リンクのデフォルト(青)の代わりに親要素の文字色を利用 */
+  color: inherit;
+  /* リンクのデフォルトの下線を除去 */
+  text-decoration: none;
+}
+
+a:hover {
+  /* マウスポインターを重ねた時にリンクに下線を引く */
+  text-decoration: underline;
+}
+ul {
+  /* 子要素(li要素)のデフォルトのインデントを除去 */
+  padding: 0;
+  /* 子要素(li要素)頭のデフォルトの■を除去 */
+  list-style: none;
+}
+
+/* 共通的なコンテンツの横幅 */
+.container-standard-size {
+  width: 95%;
+  margin: auto;
+}
+/* heroセクションのスタイル */
+.hero h1 {
+  /* heroクラス内のh1要素にスタイルを適用 */
+  /* 24px～68px間で画面幅により文字サイズを変化 */
+  font-size: clamp(24px, 5vw, 68px);
+  /* ↓文字に影をつける(影の水平方向 影の垂直方向 ぼけ足 影色) */
+  text-shadow: 1px 1px 10px #5ac9db;
+  color: #f6f4f4;
+}
+.hero p {
+  /* heroクラス内のp要素にスタイルを適用 */
+  /* 文字の大きさを12px～30pxの間で画面幅により変化 */
+  font-size: clamp(12px, 2vw, 30px);
+  /* 文字色を変更する */
+  color: #ffffff;
+  /* 文字に影をつける */
+}
+.hero {
+  /* heroクラスにスタイルを適用 */
+  height: 500px;
+  /* 高さを650pxにする */
+  /* 背景画像を指定する */
+  background-image: url("./images/photo.png");
+  /* 背景画像の表示位置を中央にする */
+  background-position: bottom;
+  /* 背景画像全体を活かすように拡大縮小する */
+  background-size: cover;
+  opacity: 50%;
+}
+button:hover {
+  /* ボタンにマウスポインターを重ねた時に文字に下線を引く */
+  text-decoration: underline;
+}
+.button-primary {
+  /* ボタンをブロック要素にする */
+  display: block;
+  /* ボタンの幅を200pxにする */
+  width: 200px;
+  /* ボタンのマージンを上下に0px、左右に200px取る */
+  margin: 0 200px;
+  /* ボタンの文字色を指定する */
+  color: #ffffff;
+  /* ボタンの背景色を指定する */
+  background-color: #16165d;
+}
+/* featureセクションのスタイル */
+.feature img {
+  /* 画像を活かすように拡大縮小する */
+  object-fit: cover;
+  width: 100%;
+}
+
+/* TODO */
+.features-container {
+  /* グリッドコンテナを作成する */
+  display: grid;
+  /* グリッドの列数を3にする(↓各列の幅) */
+  /* grid-template-columns: 1fr 1fr 1fr; */
+  grid-template-columns: 1fr;
+  /* グリッドの行数を2にする(↓各行の高さ) */
+  grid-template-rows: 400px 400px;
+  /* 行の間隔 32px, 列の間隔 25px */
+  gap: 32px 25px;
+  /* 文字色を薄めのグレーにする */
+  color: #9c9b9b;
+  /* 背景色は薄い砂色 */
+  background-color: #ffffff;
+}
+
+.main-header {
+  height: 70px;
+  background-color: #fff;
+}
+
+.header-container {
+  /* Flexコンテナを作成する */
+  display: flex;
+  /* 主軸を左から右へ */
+  flex-direction: row;
+  /* 親要素の高さを引き継ぎ */
+  height: 100%;
+  /* 主軸方向に左右に割り振り配置 */
+  justify-content: space-between;
+  /* 交差軸方向に中央配置 */
+  align-items: center;
+}
+
+.button-skeleton {
+  /* ボタンの枠線無し */
+  border: none;
+  /* 背景色は透明 */
+  background-color: transparent;
+  /* マウスポインターを指定 */
+  cursor: pointer;
+}
+
+.hero-container {
+  /* Flexコンテナを作成する */
+  display: flex;
+  /* 主軸を上から下へ  */
+  flex-direction: column;
+  /* 主軸方向に中央配置 */
+  justify-content: center;
+  /* 交差軸方向に中央配置 */
+  align-items: center;
+  height: 100%;
+}
+
+.features {
+  /* コンテナクエリの親要素(コンテナ)を指定する */
+  container-type: inline-size;
+}
+
+/* 画面幅が760px以上の時に適用されるコンテナクエリ */
+@container (min-width: 760px) {
+  .features-container {
+    /* グリッドの列数を3にする(↓各列の幅) */
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.main-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 13px;
+  color: #898989;
+  background-color: #eee;
+  margin: 2em 0 0;
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.main-footer section {
+  margin: 2.5em;
+}
+
+.main-footer .social-icons-list {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+}
